@@ -101,3 +101,65 @@ export default function Home() {
           <h2>What you get</h2>
           <ul className="feature-list">
             {features.map((f) => (
+              <li key={f.title}>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="pricing" className="section">
+          <h2>Pricing that stays simple</h2>
+          <div className="plans">
+            {plans.map((p) => (
+              <article key={p.name} className={p.featured ? "plan plan-featured" : "plan"}>
+                <h3>{p.name}</h3>
+                <p className="price">{p.price}</p>
+                <p className="note">{p.note}</p>
+                <ul>
+                  {p.items.map((i) => (
+                    <li key={i}>{i}</li>
+                  ))}
+                </ul>
+                <a href="#contact" className={p.featured ? "btn" : "btn btn-ghost"}>
+                  {p.cta}
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="section contact">
+          <div>
+            <h2>Say hello</h2>
+            <p className="lead">
+              Questions, demo requests or feedback? Send a message and we’ll reply
+              within one working day.
+            </p>
+          </div>
+          <form action="mailto:hello@yourdomain.com" method="post" encType="text/plain">
+            <label>
+              Your name
+              <input name="name" type="text" required autoComplete="name" />
+            </label>
+            <label>
+              Email address
+              <input name="email" type="email" required autoComplete="email" />
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows={4} required />
+            </label>
+            <button type="submit" className="btn">Send message</button>
+          </form>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <span>© {new Date().getFullYear()} Harbor Pro. All rights reserved.</span>
+        <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>
+      </footer>
+    </>
+  );
+}
