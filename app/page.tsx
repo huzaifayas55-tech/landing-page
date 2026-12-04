@@ -15,6 +15,10 @@ const features = [
     title: "Ready in ten minutes",
     text: "Import from a spreadsheet, invite your team, and start working today.",
   },
+  {
+    title: "Deploys on every push",
+    text: "Every change you save is built, tested and live within minutes.",
+  },
 ];
 
 const plans = [
@@ -28,7 +32,7 @@ const plans = [
   },
   {
     name: "Team",
-    price: "$12",
+    price: "$15",
     note: "per person, per month",
     items: ["Unlimited people", "Unlimited projects", "100 GB of files", "Daily summaries"],
     cta: "Try Team free for 14 days",
@@ -50,7 +54,7 @@ export default function Home() {
       <a className="skip" href="#main">Skip to content</a>
 
       <header className="nav">
-        <a href="#top" className="logo">Harbor</a>
+        <a href="#top" className="logo">Harbor Pro</a>
         <nav aria-label="Main">
           <a href="#features">Features</a>
           <a href="#pricing">Pricing</a>
@@ -62,7 +66,7 @@ export default function Home() {
       <main id="main">
         <section id="top" className="hero">
           <div className="hero-text">
-            <h1>Your team’s work, in one calm place.</h1>
+            <h1>Your team’s work, now deployed automatically.</h1>
             <p className="lead">
               Harbor brings tasks, files and conversations together so small teams
               spend less time searching and more time finishing.
@@ -71,7 +75,7 @@ export default function Home() {
               <a href="#contact" className="btn">Start free</a>
               <a href="#features" className="btn btn-ghost">See how it works</a>
             </div>
-            <p className="fine">No credit card needed. Cancel any time.</p>
+            <p className="fine">v2 deployed via GitHub Actions. No credit card needed.</p>
           </div>
 
           <div className="board" aria-hidden="true">
@@ -97,65 +101,3 @@ export default function Home() {
           <h2>What you get</h2>
           <ul className="feature-list">
             {features.map((f) => (
-              <li key={f.title}>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="pricing" className="section">
-          <h2>Pricing that stays simple</h2>
-          <div className="plans">
-            {plans.map((p) => (
-              <article key={p.name} className={p.featured ? "plan plan-featured" : "plan"}>
-                <h3>{p.name}</h3>
-                <p className="price">{p.price}</p>
-                <p className="note">{p.note}</p>
-                <ul>
-                  {p.items.map((i) => (
-                    <li key={i}>{i}</li>
-                  ))}
-                </ul>
-                <a href="#contact" className={p.featured ? "btn" : "btn btn-ghost"}>
-                  {p.cta}
-                </a>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="contact" className="section contact">
-          <div>
-            <h2>Say hello</h2>
-            <p className="lead">
-              Questions, demo requests or feedback? Send a message and we’ll reply
-              within one working day.
-            </p>
-          </div>
-          <form action="mailto:hello@yourdomain.com" method="post" encType="text/plain">
-            <label>
-              Your name
-              <input name="name" type="text" required autoComplete="name" />
-            </label>
-            <label>
-              Email address
-              <input name="email" type="email" required autoComplete="email" />
-            </label>
-            <label>
-              Message
-              <textarea name="message" rows={4} required />
-            </label>
-            <button type="submit" className="btn">Send message</button>
-          </form>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <span>© {new Date().getFullYear()} Harbor. All rights reserved.</span>
-        <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>
-      </footer>
-    </>
-  );
-}
